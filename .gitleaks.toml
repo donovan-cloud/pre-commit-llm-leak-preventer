@@ -1,0 +1,19 @@
+# Custom Gitleaks signature engine rules explicitly tuned for GenAI API tokens
+
+[[rules]]
+description = "OpenAI API Secret Key Detection"
+id = "openai-secret-key"
+regex = '''(?i)sk-[a-zA-Z0-9]{48}'''
+tags = ["secret", "openai", "llm"]
+
+[[rules]]
+description = "Anthropic Claude API Key Detection"
+id = "anthropic-secret-key"
+regex = '''(?i)sk-ant-sid01-[a-zA-Z0-9\-_]{93}'''
+tags = ["secret", "anthropic", "claude"]
+
+[[rules]]
+description = "HuggingFace User Access Token Detection"
+id = "huggingface-secret-token"
+regex = '''(?i)hf_[a-zA-Z0-9]{34}'''
+tags = ["secret", "huggingface"]
